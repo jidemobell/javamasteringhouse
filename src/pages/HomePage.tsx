@@ -11,10 +11,10 @@ export function HomePage() {
           How do you know it works?
         </h1>
         <p className="mt-3 text-slate-400 leading-relaxed">
-          Mid-to-advanced engineering by building, not by watching.{' '}
-          {tracks.length} tracks, each a project you finish — and each ending the same
-          way: with evidence that it works. Multi-service Java, SRE in Go and
-          Terraform, a spec-driven test harness, and the analytics to defend a number.
+          Mid-to-advanced engineering by building, not by watching. Each track is a
+          project you finish, and each ends the same way: with evidence that it works —
+          multi-service Java, SRE in Go and Terraform, a spec-driven test harness, and
+          the analytics to defend a number.
         </p>
       </header>
 
