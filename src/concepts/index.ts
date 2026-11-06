@@ -27,6 +27,13 @@ import burnRateAlertsMd from '../../content/concepts/burn-rate-alerts.md?raw';
 import terraformStateMd from '../../content/concepts/terraform-state.md?raw';
 import goContextMd from '../../content/concepts/go-context.md?raw';
 import backpressureMd from '../../content/concepts/backpressure.md?raw';
+import stepRegistryMd from '../../content/concepts/step-registry.md?raw';
+import scenarioIsolationMd from '../../content/concepts/scenario-isolation.md?raw';
+import processBoundaryMd from '../../content/concepts/process-boundary.md?raw';
+import determinismMd from '../../content/concepts/determinism.md?raw';
+import flakeRateMd from '../../content/concepts/flake-rate.md?raw';
+import dataProvenanceMd from '../../content/concepts/data-provenance.md?raw';
+import survivorshipMd from '../../content/concepts/survivorship.md?raw';
 
 export const concepts: Concept[] = [
   {
@@ -340,6 +347,71 @@ export const concepts: Concept[] = [
       { trackId: 'beacon', phaseId: 'phase-2', taskId: 'worker-pool' },
       { trackId: 'beacon', phaseId: 'phase-2', taskId: 'overload-decision' },
       { trackId: 'beacon', phaseId: 'phase-3', taskId: 'queue-gauge' },
+    ],
+  },
+  {
+    id: 'step-registry',
+    title: 'Step Registry',
+    oneLiner: 'A registry of patterns is a grammar you can read; parse only structure, and let the decorator own meaning.',
+    category: 'pattern',
+    body: stepRegistryMd,
+    appearsIn: [{ trackId: 'herman', phaseId: 'phase-1', taskId: 'match-steps' }],
+  },
+  {
+    id: 'scenario-isolation',
+    title: 'Scenario Isolation',
+    oneLiner: 'The context is per scenario or it is not a context; if a scenario only passes after another one, you have a dependency, not a test.',
+    category: 'architecture',
+    body: scenarioIsolationMd,
+    appearsIn: [{ trackId: 'herman', phaseId: 'phase-1', taskId: 'isolate-context' }],
+  },
+  {
+    id: 'process-boundary',
+    title: 'Process Boundary',
+    oneLiner: 'Design the exit code, stderr, files and metrics before the happy path — that is the entire interface everything else trusts.',
+    category: 'architecture',
+    body: processBoundaryMd,
+    appearsIn: [{ trackId: 'herman', phaseId: 'phase-1', taskId: 'report-and-exit' }],
+  },
+  {
+    id: 'determinism',
+    title: 'Determinism',
+    oneLiner: 'Same feature file, same service state, same bytes out — concurrency may change the timing, never the order.',
+    category: 'practice',
+    body: determinismMd,
+    appearsIn: [
+      { trackId: 'herman', phaseId: 'phase-1', taskId: 'report-and-exit' },
+      { trackId: 'herman', phaseId: 'phase-5' },
+    ],
+  },
+  {
+    id: 'flake-rate',
+    title: 'Flake Rate',
+    oneLiner: 'Measure flake per step, never let a retry erase its own evidence, and treat a green suite with a 10% flake rate as a red one.',
+    category: 'reliability',
+    body: flakeRateMd,
+    appearsIn: [{ trackId: 'herman', phaseId: 'phase-5' }],
+  },
+  {
+    id: 'data-provenance',
+    title: 'Data Provenance',
+    oneLiner: 'Every derivation drops, rescales or invents something; if you cannot name what, you are analysing testimony, not data.',
+    category: 'practice',
+    body: dataProvenanceMd,
+    appearsIn: [
+      { trackId: 'calibre', phaseId: 'phase-1', taskId: 'inventory-before-you-plot' },
+      { trackId: 'calibre', phaseId: 'phase-1', taskId: 'provenance-note' },
+    ],
+  },
+  {
+    id: 'survivorship',
+    title: 'Survivorship Bias',
+    oneLiner: 'The data you have is a sample of something; name it, and measure what left — the missing rows are a finding, not an inconvenience.',
+    category: 'practice',
+    body: survivorshipMd,
+    appearsIn: [
+      { trackId: 'calibre', phaseId: 'phase-1', taskId: 'reconcile-the-sample' },
+      { trackId: 'calibre', phaseId: 'phase-1', taskId: 'provenance-note' },
     ],
   },
 ];

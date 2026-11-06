@@ -7,9 +7,10 @@ import { useStore } from '../store/useStore';
 import { track } from '../lib/analytics';
 
 /**
- * Monaco ships Go out of the box but not HCL or PromQL. These register minimal
- * Monarch tokenizers so Terraform and query samples are readable rather than
- * flat grey. Kept deliberately small — comments, strings, numbers, keywords.
+ * Monaco ships Go out of the box but not HCL, PromQL or Gherkin. These register
+ * minimal Monarch tokenizers so Terraform, query and feature-file samples are
+ * readable rather than flat grey. Kept deliberately small — comments, strings,
+ * numbers, keywords.
  */
 function registerExtraLanguages(monaco: Monaco) {
   if (!monaco.languages.getLanguages().some((l) => l.id === 'hcl')) {
@@ -56,6 +57,23 @@ function registerExtraLanguages(monaco: Monaco) {
           [/\b\d+(\.\d+)?\b/, 'number'],
           [/[a-zA-Z_:][\w:]*/, { cases: { '@keywords': 'keyword', '@default': 'type' } }],
           [/[{}[\]()=~!<>,+\-*/]/, 'operator'],
+        ],
+      },
+    });
+  }
+
+  if (!monaco.languages.getLanguages().some((l) => l.id === 'gherkin')) {
+    monaco.languages.register({ id: 'gherkin' });
+    monaco.languages.setMonarchTokensProvider('gherkin', {
+      keywords: ['Given', 'When', 'Then', 'And', 'But'],
+      tokenizer: {
+        root: [
+          [/#.*$/, 'comment'],
+          [/@[\w-]+/, 'type'],
+          [/"(?:[^"\\]|\\.)*"/, 'string'],
+          [/\b(Feature|Scenario Outline|Scenario|Background|Examples)\b/, 'keyword'],
+          [/\b(Given|When|Then|And|But)\b/, 'keyword'],
+          [/\b\d+(\.\d+)?\b/, 'number'],
         ],
       },
     });

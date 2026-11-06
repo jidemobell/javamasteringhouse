@@ -11,9 +11,10 @@ export function HomePage() {
           A platform for the engineering I actually do at work.
         </h1>
         <p className="mt-3 text-slate-400 leading-relaxed">
-          Mid-to-advanced engineering by building, not by watching. Seven tracks
-          share one concept library — Java for the craft, and Beacon for the
-          reliability side of running it in production.
+          Mid-to-advanced engineering by building, not by watching. Nine tracks
+          share one concept library — Java for the craft, Beacon for the
+          reliability side, Herman for the harness that proves it works, and
+          Calibre for the evidence behind the numbers.
         </p>
       </header>
 
@@ -64,7 +65,7 @@ export function HomePage() {
         <p className="text-sm text-slate-400 mb-4">
           Patterns and concurrency primitives, written for someone who already
           knows the syntax and wants the *insight*. Linked from every place
-          they appear in either track.
+          they appear in any track.
         </p>
         <div className="flex flex-wrap gap-2">
           {concepts.map((c) => (

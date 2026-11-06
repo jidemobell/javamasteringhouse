@@ -1,10 +1,20 @@
 // Domain types for the unified engineering mastery platform.
 // Tracks: 'nexus' (phased workshop), 'meridian' (project deep-dive),
 //         'flux' (Spring WebFlux + Maven), 'sentinel' (Spring Security + Gradle),
-//         'forge' (AI tooling), 'guitarlab' (open-source Java), 'beacon' (SRE).
+//         'forge' (AI tooling), 'guitarlab' (open-source Java), 'beacon' (SRE),
+//         'herman' (spec-driven smoke harness, Python), 'calibre' (analytics).
 // Concepts are first-class and shared across all tracks.
 
-export type TrackId = 'nexus' | 'meridian' | 'flux' | 'sentinel' | 'forge' | 'guitarlab' | 'beacon';
+export type TrackId =
+  | 'nexus'
+  | 'meridian'
+  | 'flux'
+  | 'sentinel'
+  | 'forge'
+  | 'guitarlab'
+  | 'beacon'
+  | 'herman'
+  | 'calibre';
 export type Difficulty = 'entry' | 'mid' | 'intermediate' | 'advanced';
 
 export interface ConceptRef {
@@ -17,8 +27,10 @@ export interface CodeSample {
   language:
     | 'java'
     | 'go'
+    | 'python'
     | 'hcl'
     | 'promql'
+    | 'gherkin'
     | 'yaml'
     | 'gradle'
     | 'json'
