@@ -8,13 +8,13 @@ export function HomePage() {
     <div className="max-w-4xl mx-auto p-8">
       <header className="mb-10">
         <h1 className="text-3xl font-semibold text-slate-100">
-          A platform for the engineering I actually do at work.
+          How do you know it works?
         </h1>
         <p className="mt-3 text-slate-400 leading-relaxed">
-          Mid-to-advanced engineering by building, not by watching. Nine tracks
-          share one concept library — Java for the craft, Beacon for the
-          reliability side, Herman for the harness that proves it works, and
-          Calibre for the evidence behind the numbers.
+          Mid-to-advanced engineering by building, not by watching.{' '}
+          {tracks.length} tracks, each a project you finish — and each ending the same
+          way: with evidence that it works. Multi-service Java, SRE in Go and
+          Terraform, a spec-driven test harness, and the analytics to defend a number.
         </p>
       </header>
 

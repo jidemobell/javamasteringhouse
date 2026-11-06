@@ -300,7 +300,7 @@ modes you're hunting.
 
 ---
 
-## 10. How this all maps to the Nexus project
+## 10. How this all maps to a real project
 
 The contract tests you've already met are concrete instances of the
 ideas on this page:

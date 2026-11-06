@@ -16,9 +16,9 @@ public interface LinkPolicy {
 That's it. One method. Returns a boolean. No side effects, no state. A
 *specification* is a predicate object — a yes/no question with a name.
 
-### The Nexus example
+### A worked example: the Graph
 
-In Phase 2.5 you build a `Graph`. The Graph needs to know whether two
+Start from a `Graph` type. It needs to know whether two
 vertices are *allowed* to be linked. The temptation is to put the rule
 inside `Graph.connect`:
 
@@ -174,5 +174,5 @@ opportunity in firewall rules, query builders, validation frameworks,
 authorisation checks, search filters, feature flags — anywhere
 software answers a yes/no question on behalf of a caller.
 
-Phase 2.5 of Nexus is your first real exposure. Build it carefully —
-the same shape recurs in every serious system you'll ever touch.
+Get it right here — the same shape recurs in every serious system
+you'll ever touch.

@@ -4,3 +4,14 @@ dist
 *.local
 .vite
 public/starters/*.zip
+
+# Dev-only tracks — never committed, never built for production.
+# Nexus is work-derived. Forge is held back because its samples reference Nexus.
+content/nexus/
+src/tracks/nexus/
+starters/nexus-phase-1/
+content/forge/
+src/tracks/forge/
+content/miniasm/
+content/meridian/
+src/tracks/miniasm/

@@ -43,11 +43,7 @@ export const concepts: Concept[] = [
     category: 'pattern',
     body: templateMethodMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-2', taskId: 'super-collector' },
-      { trackId: 'meridian', phaseId: 'collectors' },
-      { trackId: 'forge', phaseId: 'phase-3' },
     ],
-    sourceRef: 'general-knowlegde/projects/nexus-route-topology-simulator/phase2-inheritance-and-interfaces.md',
   },
   {
     id: 'memory-management',
@@ -56,8 +52,6 @@ export const concepts: Concept[] = [
     category: 'java',
     body: memoryManagementMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-3' },
-      { trackId: 'meridian', phaseId: 'collectors' },
     ],
     sourceRef: 'general-knowlegde/heap-dump-analysis.md',
   },
@@ -68,8 +62,6 @@ export const concepts: Concept[] = [
     category: 'architecture',
     body: dsaPolicyMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-4' },
-      { trackId: 'meridian', phaseId: 'collectors' },
     ],
     sourceRef: 'general-knowlegde/dsa-policy.md',
   },
@@ -80,9 +72,6 @@ export const concepts: Concept[] = [
     category: 'concurrency',
     body: raceConditionsMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-3' },
-      { trackId: 'meridian', phaseId: 'topology-service' },
-      { trackId: 'forge', phaseId: 'phase-4' },
     ],
     sourceRef: 'general-knowlegde/race-conditions.md',
   },
@@ -93,8 +82,6 @@ export const concepts: Concept[] = [
     category: 'concurrency',
     body: deadlocksMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-3' },
-      { trackId: 'meridian', phaseId: 'merge-service' },
     ],
   },
   {
@@ -104,8 +91,6 @@ export const concepts: Concept[] = [
     category: 'concurrency',
     body: executorServiceMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-3.5' },
-      { trackId: 'meridian', phaseId: 'poller-service' },
     ],
   },
   {
@@ -115,8 +100,6 @@ export const concepts: Concept[] = [
     category: 'pattern',
     body: builderPatternMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-1' },
-      { trackId: 'meridian', phaseId: 'topology-service' },
     ],
   },
   {
@@ -126,7 +109,6 @@ export const concepts: Concept[] = [
     category: 'language',
     body: genericsWildcardsMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-1' },
     ],
   },
   {
@@ -136,7 +118,6 @@ export const concepts: Concept[] = [
     category: 'architecture',
     body: healthChecksMd,
     appearsIn: [
-      { trackId: 'meridian', phaseId: 'status-service' },
       { trackId: 'beacon', phaseId: 'phase-1', taskId: 'health-endpoints' },
     ],
   },
@@ -147,8 +128,6 @@ export const concepts: Concept[] = [
     category: 'architecture',
     body: connectionPoolingMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-4' },
-      { trackId: 'meridian', phaseId: 'inventory-service' },
     ],
   },
   {
@@ -158,8 +137,6 @@ export const concepts: Concept[] = [
     category: 'architecture',
     body: kafkaMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-5' },
-      { trackId: 'meridian', phaseId: 'replication-worker' },
     ],
   },
   {
@@ -169,8 +146,6 @@ export const concepts: Concept[] = [
     category: 'architecture',
     body: provenanceMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-6' },
-      { trackId: 'meridian', phaseId: 'merge-service' },
     ],
   },
   {
@@ -180,12 +155,6 @@ export const concepts: Concept[] = [
     category: 'practice',
     body: testingMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-1' },
-      { trackId: 'nexus', phaseId: 'phase-2' },
-      { trackId: 'nexus', phaseId: 'phase-3' },
-      { trackId: 'meridian', phaseId: 'topology-service' },
-      { trackId: 'forge', phaseId: 'phase-3' },
-      { trackId: 'forge', phaseId: 'phase-4' },
     ],
   },
   {
@@ -195,8 +164,6 @@ export const concepts: Concept[] = [
     category: 'pattern',
     body: specificationPatternMd,
     appearsIn: [
-      { trackId: 'nexus', phaseId: 'phase-2.5' },
-      { trackId: 'forge', phaseId: 'phase-2' },
     ],
   },
   {
@@ -206,8 +173,6 @@ export const concepts: Concept[] = [
     category: 'practice',
     body: agentLoopMd,
     appearsIn: [
-      { trackId: 'forge', phaseId: 'phase-1' },
-      { trackId: 'forge', phaseId: 'phase-3' },
     ],
   },
   {
@@ -217,7 +182,6 @@ export const concepts: Concept[] = [
     category: 'practice',
     body: promptSpecMd,
     appearsIn: [
-      { trackId: 'forge', phaseId: 'phase-2' },
     ],
   },
   {
@@ -227,8 +191,6 @@ export const concepts: Concept[] = [
     category: 'practice',
     body: trustBoundaryMd,
     appearsIn: [
-      { trackId: 'forge', phaseId: 'phase-1' },
-      { trackId: 'forge', phaseId: 'phase-5' },
     ],
   },
   {

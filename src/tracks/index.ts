@@ -1,34 +1,27 @@
-import type { Track, TrackId } from '../types';
-import { nexusTrack } from './nexus';
-import { miniasmTrack } from './miniasm';
+import type { Track } from '../types';
+import { devTracks } from '#dev-tracks';
 import { fluxTrack } from './flux';
 import { sentinelTrack } from './sentinel';
-import { forgeTrack } from './forge';
 import { guitarlabTrack } from './guitarlab';
 import { beaconTrack } from './beacon';
 import { hermanTrack } from './herman';
 import { calibreTrack } from './calibre';
 
-export const tracks: Track[] = [
-  nexusTrack,
-  miniasmTrack,
+// Public tracks. Everything here is safe to ship.
+const publicTracks: Track[] = [
   fluxTrack,
   sentinelTrack,
-  forgeTrack,
   guitarlabTrack,
   beaconTrack,
   hermanTrack,
   calibreTrack,
 ];
 
-export const tracksById: Record<TrackId, Track> = {
-  nexus: nexusTrack,
-  meridian: miniasmTrack,
-  flux: fluxTrack,
-  sentinel: sentinelTrack,
-  forge: forgeTrack,
-  guitarlab: guitarlabTrack,
-  beacon: beaconTrack,
-  herman: hermanTrack,
-  calibre: calibreTrack,
-};
+// Dev-only tracks come through an alias that resolves to an empty list in production.
+export const tracks: Track[] = [...publicTracks, ...devTracks];
+
+export const tracksById: Record<string, Track> = Object.fromEntries(
+  tracks.map((t) => [t.id, t]),
+);
+
+export { devNavItems } from '#dev-tracks';

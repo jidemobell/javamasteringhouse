@@ -109,20 +109,20 @@ mental cost of new code drops sharply.
 
 The patterns you'll meet in this platform:
 
-| Pattern | First seen | Concept |
-|---|---|---|
-| Bounded Generics | Nexus P1 | [Generics & Wildcards](concepts/generics-wildcards) |
-| Template Method | Nexus P2 | [Template Method](concepts/template-method) |
-| Specification | Nexus P2.5 | (link will appear once concept is published) |
-| Builder | Nexus P3 | [Builder Pattern](concepts/builder-pattern) |
-| Producer/Consumer | Nexus P5 | [Kafka — Producer/Consumer Done Right](concepts/kafka-producer-consumer) |
-| Strategy + Provenance | Nexus P6 | [Provenance & Merge](concepts/provenance-and-merge) |
+| Pattern | Concept |
+|---|---|
+| Bounded Generics | [Generics & Wildcards](concepts/generics-wildcards) |
+| Template Method | [Template Method](concepts/template-method) |
+| Specification | (link will appear once concept is published) |
+| Builder | [Builder Pattern](concepts/builder-pattern) |
+| Producer/Consumer | [Kafka — Producer/Consumer Done Right](concepts/kafka-producer-consumer) |
+| Strategy + Provenance | [Provenance & Merge](concepts/provenance-and-merge) |
 
 ---
 
 ### How concepts and tracks relate
 
-- **Tracks** (Nexus, Meridian, Flux, Sentinel, Forge) are the *journey*.
+- **Tracks** are the *journey*.
   They tell a story end to end.
 - **Concepts** (Race Conditions, Template Method, Testing, …) are the
   *atoms*. Each one is a tight, focused write-up of a single idea.
@@ -140,7 +140,7 @@ If this is your first time:
 
 1. Read this page (you're nearly done).
 2. Skim the [Testing concept](concepts/testing) — 10 minutes.
-3. Open Nexus → Phase 1.
+3. Open a track → Phase 1.
 4. **Read the Contract Document section first.** Try to fill in the
    contract bullets yourself before reading the suggested ones.
 5. Write the test (or read the provided one and convince yourself
@@ -156,9 +156,8 @@ of this platform is the habit, not the code.
 ### Sidebar shortcuts
 
 - **Home** — landing page with track summary.
-- **Nexus / Meridian / Flux / Sentinel / Forge** — the tracks. Every track
-  has the same phase skeleton described above; only the subject matter
-  changes.
+- **The track links** — one per track. Every track has the same phase
+  skeleton described above; only the subject matter changes.
 - **Concepts** — the cross-cutting library, browsable directly.
 
 The progress widget at the bottom of the sidebar lets you export and

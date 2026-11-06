@@ -43,6 +43,7 @@ export function ConceptPage() {
           <ul className="space-y-1 text-sm">
             {concept.appearsIn.map((a, i) => {
               const t = tracksById[a.trackId];
+              if (!t) return null; // track not present in this build (e.g. dev-only)
               const p = t.phases.find((ph) => ph.id === a.phaseId);
               if (!p) return null;
               return (

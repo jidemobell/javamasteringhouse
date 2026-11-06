@@ -1,4 +1,4 @@
-# AppHome — Engineering Mastery Platform
+# Learning Lab — Engineering Mastery Platform
 
 One platform, many tracks, one shared concept library. Mid-to-advanced engineering
 only — no `int x = 5` lessons.
@@ -7,11 +7,8 @@ only — no `int x = 5` lessons.
 
 | Track | Mode | Source |
 |---|---|---|
-| **Nexus — Route Topology Simulator** | Phased (1 → 6) | [`general-knowlegde/projects/nexus-route-topology-simulator/`](../../general-knowlegde/projects/nexus-route-topology-simulator) |
-| **Mini-ASM — Multi-Service Deep Dive** (`meridian`) | Project (pick any module) | [`mini-asm/projectcore/`](../projectcore) |
 | **Flux — Spring WebFlux + Maven** | Phased | self-contained |
 | **Sentinel — Spring Security + Gradle** | Phased | self-contained |
-| **Forge — AI Tooling** | Phased | self-contained |
 | **GuitarLab — Enhancing an Open-Source Java App** | Phased (1 → 3) | `code_files/JJazzLab/` |
 | **Beacon — SRE Reliability Lab** | Phased (1 → 6) | self-contained (Go + Terraform) |
 
@@ -44,10 +41,8 @@ npm run dev
 ```
 content/                  narrative markdown (loaded via Vite ?raw)
 ├── concepts/*.md         one file per concept
-├── nexus/*.md            one file per phase
 ├── guitarlab/*.md        one file per phase
 ├── beacon/*.md           one file per phase
-└── miniasm/*.md          one file per service module
 
 src/
 ├── App.tsx               routes
@@ -57,8 +52,8 @@ src/
 │   ├── Markdown.tsx      shared markdown renderer
 │   └── Sidebar.tsx
 ├── tracks/
-│   ├── nexus/index.ts    Track A metadata + Java code samples
-│   ├── miniasm/index.ts  Track B metadata + Java code samples
+│   ├── dev/index.ts      dev-only tracks (gitignored sources) — never built
+│   ├── empty.ts          production stand-in for '#dev-tracks'
 │   ├── beacon/index.ts   SRE track: Go, HCL, PromQL samples
 │   └── index.ts          tracks registry
 ├── concepts/index.ts     concept registry (loads bodies from content/)
@@ -80,7 +75,7 @@ src/
 
 ## Adding content
 
-**A new task on Track A:** edit [src/tracks/nexus/index.ts](src/tracks/nexus/index.ts) and append to `phases[i].tasks`:
+**A new task:** edit the track's `index.ts` under `src/tracks/` and append to `phases[i].tasks`:
 
 ```ts
 {
@@ -103,7 +98,7 @@ import casLoopsMd from '../../content/concepts/cas-loops.md?raw';
   oneLiner: '...',
   category: 'concurrency',
   body: casLoopsMd,
-  appearsIn: [{ trackId: 'nexus', phaseId: 'phase-3' }],
+  appearsIn: [{ trackId: 'beacon', phaseId: 'phase-3' }],
 }
 ```
 
@@ -122,6 +117,3 @@ file the learner actually types.
 
 - `mini-asm/masterjava` — earlier shell, kept for reference.
 - `mini-asm/newtutorial` — earlier dashboard prototype.
-- `general-knowlegde/projects/nexus-route-topology-simulator/` — phase markdown.
-  This app rewrites the narratives in a more concise, opinionated voice; the
-  originals stay as the long-form source.
