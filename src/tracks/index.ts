@@ -6,6 +6,7 @@ import { guitarlabTrack } from './guitarlab';
 import { beaconTrack } from './beacon';
 import { hermanTrack } from './herman';
 import { calibreTrack } from './calibre';
+import { drydockTrack } from './drydock';
 
 // Public tracks. Everything here is safe to ship.
 const publicTracks: Track[] = [
@@ -15,6 +16,7 @@ const publicTracks: Track[] = [
   beaconTrack,
   hermanTrack,
   calibreTrack,
+  drydockTrack,
 ];
 
 // Dev-only tracks come through an alias that resolves to an empty list in production.

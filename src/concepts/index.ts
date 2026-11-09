@@ -34,6 +34,12 @@ import determinismMd from '../../content/concepts/determinism.md?raw';
 import flakeRateMd from '../../content/concepts/flake-rate.md?raw';
 import dataProvenanceMd from '../../content/concepts/data-provenance.md?raw';
 import survivorshipMd from '../../content/concepts/survivorship.md?raw';
+import reconciliationLoopMd from '../../content/concepts/reconciliation-loop.md?raw';
+import idempotenceMd from '../../content/concepts/idempotence.md?raw';
+import immutableArtifactMd from '../../content/concepts/immutable-artifact.md?raw';
+import releaseStateMd from '../../content/concepts/release-state.md?raw';
+import valuesPrecedenceMd from '../../content/concepts/values-precedence.md?raw';
+import driftDetectionMd from '../../content/concepts/drift-detection.md?raw';
 
 export const concepts: Concept[] = [
   {
@@ -119,6 +125,7 @@ export const concepts: Concept[] = [
     body: healthChecksMd,
     appearsIn: [
       { trackId: 'beacon', phaseId: 'phase-1', taskId: 'health-endpoints' },
+      { trackId: 'drydock', phaseId: 'phase-1', taskId: 'the-first-honest-manifest' },
     ],
   },
   {
@@ -287,6 +294,7 @@ export const concepts: Concept[] = [
       { trackId: 'beacon', phaseId: 'phase-4', taskId: 'first-apply' },
       { trackId: 'beacon', phaseId: 'phase-4', taskId: 'variables-outputs' },
       { trackId: 'beacon', phaseId: 'phase-4', taskId: 'drift-exercise' },
+      { trackId: 'drydock', phaseId: 'phase-5' },
     ],
   },
   {
@@ -374,6 +382,78 @@ export const concepts: Concept[] = [
     appearsIn: [
       { trackId: 'calibre', phaseId: 'phase-1', taskId: 'reconcile-the-sample' },
       { trackId: 'calibre', phaseId: 'phase-1', taskId: 'provenance-note' },
+    ],
+  },
+  {
+    id: 'reconciliation-loop',
+    title: 'The Reconciliation Loop',
+    oneLiner: 'A controller re-derives desired state every round; it does not remember what you did — which is why a deleted pod heals and a hand-edited Deployment does not.',
+    category: 'reliability',
+    body: reconciliationLoopMd,
+    appearsIn: [
+      { trackId: 'drydock', phaseId: 'phase-1', taskId: 'declare-the-cluster' },
+      { trackId: 'drydock', phaseId: 'phase-1', taskId: 'the-first-honest-manifest' },
+      { trackId: 'drydock', phaseId: 'phase-1', taskId: 'reach-it-from-the-host' },
+      { trackId: 'drydock', phaseId: 'phase-5' },
+    ],
+  },
+  {
+    id: 'idempotence',
+    title: 'Idempotence',
+    oneLiner: 'Run it twice; the second run must report changed=0. Anything else is a script with YAML syntax.',
+    category: 'practice',
+    body: idempotenceMd,
+    appearsIn: [
+      { trackId: 'drydock', phaseId: 'phase-1', taskId: 'prove-you-can-rebuild' },
+      { trackId: 'drydock', phaseId: 'phase-3' },
+      { trackId: 'drydock', phaseId: 'phase-6' },
+    ],
+  },
+  {
+    id: 'immutable-artifact',
+    title: 'Tags, Digests & Immutable Artifacts',
+    oneLiner: 'A tag is a name someone can move; a digest is the bytes. Promotion means moving one digest, not rebuilding per environment.',
+    category: 'practice',
+    body: immutableArtifactMd,
+    appearsIn: [
+      { trackId: 'drydock', phaseId: 'phase-1', taskId: 'build-a-static-image' },
+      { trackId: 'drydock', phaseId: 'phase-1', taskId: 'load-and-verify-the-image' },
+      { trackId: 'drydock', phaseId: 'phase-4' },
+      { trackId: 'drydock', phaseId: 'phase-6' },
+    ],
+  },
+  {
+    id: 'release-state',
+    title: 'Release State',
+    oneLiner: 'Helm’s revision history is a record of what it applied — not of what the cluster is running, and not of your database schema.',
+    category: 'reliability',
+    body: releaseStateMd,
+    appearsIn: [
+      { trackId: 'drydock', phaseId: 'phase-2' },
+      { trackId: 'drydock', phaseId: 'phase-5' },
+      { trackId: 'drydock', phaseId: 'phase-6' },
+    ],
+  },
+  {
+    id: 'values-precedence',
+    title: 'Values Precedence & Rendering',
+    oneLiner: 'The rendered manifest is the artifact: helm template shows the truth, --set hides it, and a committed values file is reviewable.',
+    category: 'practice',
+    body: valuesPrecedenceMd,
+    appearsIn: [
+      { trackId: 'drydock', phaseId: 'phase-2' },
+      { trackId: 'drydock', phaseId: 'phase-4' },
+    ],
+  },
+  {
+    id: 'drift-detection',
+    title: 'Drift Detection',
+    oneLiner: 'Four ledgers keep four truths; only a controller repairs drift and only a scheduled diff finds it — write down the surfaces you do not cover.',
+    category: 'reliability',
+    body: driftDetectionMd,
+    appearsIn: [
+      { trackId: 'drydock', phaseId: 'phase-4' },
+      { trackId: 'drydock', phaseId: 'phase-5' },
     ],
   },
 ];

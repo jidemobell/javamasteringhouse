@@ -2,7 +2,8 @@
 // Tracks: 'nexus' (phased workshop), 'meridian' (project deep-dive),
 //         'flux' (Spring WebFlux + Maven), 'sentinel' (Spring Security + Gradle),
 //         'forge' (AI tooling), 'guitarlab' (open-source Java), 'beacon' (SRE),
-//         'herman' (spec-driven smoke harness, Python), 'calibre' (analytics).
+//         'herman' (spec-driven smoke harness, Python), 'calibre' (analytics),
+//         'drydock' (Kubernetes + Helm + Ansible delivery).
 // Concepts are first-class and shared across all tracks.
 
 export type TrackId =
@@ -14,7 +15,8 @@ export type TrackId =
   | 'guitarlab'
   | 'beacon'
   | 'herman'
-  | 'calibre';
+  | 'calibre'
+  | 'drydock';
 export type Difficulty = 'entry' | 'mid' | 'intermediate' | 'advanced';
 
 export interface ConceptRef {
@@ -32,6 +34,7 @@ export interface CodeSample {
     | 'promql'
     | 'gherkin'
     | 'yaml'
+    | 'dockerfile'
     | 'gradle'
     | 'json'
     | 'shell'

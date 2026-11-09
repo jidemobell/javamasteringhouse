@@ -13,8 +13,9 @@ export function HomePage() {
         <p className="mt-3 text-slate-400 leading-relaxed">
           Mid-to-advanced engineering by building, not by watching. Each track is a
           project you finish, and each ends the same way: with evidence that it works —
-          multi-service Java, SRE in Go and Terraform, a spec-driven test harness, and
-          the analytics to defend a number.
+          multi-service Java, SRE in Go and Terraform, delivery on Kubernetes with
+          Helm and Ansible, a spec-driven test harness, and the analytics to defend a
+          number.
         </p>
       </header>
 
