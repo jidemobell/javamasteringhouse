@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '../lib/cn';
-import { BookOpen, Home, BookMarked, Zap, Shield, Activity, Gauge, Container, FlaskConical, BarChart3 } from 'lucide-react';
+import { BookOpen, Home, BookMarked, Zap, Shield, Activity, Gauge, Container, FlaskConical, BarChart3, Radio } from 'lucide-react';
 import { ProgressIO } from './ProgressIO';
 import { tracksById, devNavItems } from '../tracks';
 
@@ -11,6 +11,7 @@ const items = [
   { to: '/track/sentinel', label: 'Sentinel (security)', icon: Shield },
   { to: '/track/guitarlab', label: 'GuitarLab (OSS Java)', icon: Gauge },
   { to: '/track/beacon', label: 'Beacon (SRE)', icon: Activity },
+  { to: '/track/warden', label: 'Warden (estate poll)', icon: Radio },
   { to: '/track/drydock', label: 'Drydock (K8s delivery)', icon: Container },
   { to: '/track/herman', label: 'Herman (spec harness)', icon: FlaskConical },
   { to: '/track/calibre', label: 'Calibre (analytics)', icon: BarChart3 },

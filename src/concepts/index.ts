@@ -456,6 +456,113 @@ export const concepts: Concept[] = [
       { trackId: 'drydock', phaseId: 'phase-5' },
     ],
   },
+  {
+    id: 'snmp-polling',
+    title: 'SNMP Polling',
+    oneLiner:
+      'A device with no agent answers only when asked. The poller, not the device, owns the truth.',
+    category: 'reliability',
+    body: `## Polling is a question, not an event
+
+A switch does not tell you anything. Until you send a \`GET\`, it emits nothing at
+all — and if the poller stops, the estate goes dark **silently**, because a device
+that is not polled produces no data to notice.
+
+That inverts the usual assumption. With a scrapeable service, absence of data is
+suspicious. With a polled device, absence of data looks exactly like a quiet night
+unless something watches the poller itself.
+
+## The three verbs
+
+| Verb | Meaning | Use |
+|---|---|---|
+| \`GET\` | one OID | a specific, chosen signal |
+| \`WALK\` / \`GETNEXT\` | a subtree | discovery, inventory |
+| \`TRAP\` | device pushes | the one push — unacknowledged, lossy |
+
+Traps are tempting because they feel like events. They are fire-and-forget UDP: no
+acknowledgement, no retry, dropped under load. **Never page on a trap.**
+
+## OIDs are addresses
+
+\`1.3.6.1.2.1.1.3.0\` is \`sysUpTime.0\`. The number is meaningless without the MIB
+that names it. \`1.3.6.1.2.1\` is \`mib-2\`, the standard tree; vendor branches live
+under \`1.3.6.1.4.1.\`
+
+## The four signals worth polling
+
+1. **Reachability** — \`sysUpTime.0\` *resetting* is the event, not being low
+2. **Interface state** — \`ifOperStatus\`
+3. **Interface errors** — \`ifInErrors\` / \`ifOutErrors\`, as a rate
+4. **Environment** — temperature, PSU, fan, from vendor MIBs
+
+The fourth is the one that predicts a dead rack, and the one most estates skip.
+
+## Security
+
+A community string is a plaintext password. \`public\`/\`private\` are defaults and
+exist on millions of devices. SNMPv3 adds real authentication and encryption; v2c
+is a boundary you accept, not a control you rely on.`,
+    appearsIn: [
+      { trackId: 'warden', phaseId: 'phase-1', taskId: 'first-poll' },
+      { trackId: 'warden', phaseId: 'phase-4', taskId: 'exporter-vs-walk' },
+    ],
+  },
+  {
+    id: 'check-state-model',
+    title: 'The Check State Model',
+    oneLiner:
+      'OK / WARNING / CRITICAL / UNKNOWN, two intervals, retry before notify — Nagios got this right in 2002.',
+    category: 'reliability',
+    body: `## The unit of monitoring is the check
+
+A **host** has **services**. Each service is a command with thresholds, run on a
+schedule, producing one of four states. That shape predates every modern alerting
+system and every one of them inherited it.
+
+| State | Exit | Means | Who acts |
+|---|---|---|---|
+| OK | 0 | answered, value in range | nobody |
+| WARNING | 1 | answered, drifting | next morning |
+| CRITICAL | 2 | answered, and it is bad | now |
+| UNKNOWN | 3 | **could not determine** | monitoring owner |
+
+## UNKNOWN is the important one
+
+CRITICAL means *the device is unwell*. UNKNOWN means *we have lost the ability to
+observe it*. A dashboard that counts only CRITICALs shows a rack of UNKNOWN checks
+as calm — and that is how a blind spot becomes an outage nobody saw coming.
+
+## Two intervals
+
+- \`check_interval\` — how often to check normally
+- \`retry_interval\` — how often to re-check when not OK
+
+The second is what prevents a single bad sample from waking a human. Modern systems
+call the same idea \`for:\` in an alert rule.
+
+## Retry before notify, and flapping
+
+A check oscillating CRITICAL→OK→CRITICAL is **flapping**. Suppress it rather than
+page on every swing. Every alerting system re-invents this; Nagios had it in 2005.
+
+## Inverted thresholds
+
+Most thresholds catch "too big". The failure nobody notices is "too new": a device
+with three minutes of uptime rebooted, and a green dashboard hides it. Range syntax
+\`start:end\` with a trailing colon means "and above" — so \`8640000:\` alarms on
+uptime *below* ten days.
+
+## What the model cannot do
+
+No history beyond the last state and an event log; no aggregation into "is the
+estate healthy?"; and one dead switch produces one alert per dependent service.
+That gap is what the exporter-and-time-series model closed.`,
+    appearsIn: [
+      { trackId: 'warden', phaseId: 'phase-2', taskId: 'check-snmp-thresholds' },
+      { trackId: 'warden', phaseId: 'phase-3', taskId: 'count-the-storm' },
+    ],
+  },
 ];
 
 export const conceptsById: Record<string, Concept> = Object.fromEntries(

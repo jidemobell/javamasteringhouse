@@ -7,6 +7,7 @@ import { beaconTrack } from './beacon';
 import { hermanTrack } from './herman';
 import { calibreTrack } from './calibre';
 import { drydockTrack } from './drydock';
+import { wardenTrack } from './warden';
 
 // Public tracks. Everything here is safe to ship.
 const publicTracks: Track[] = [
@@ -14,6 +15,7 @@ const publicTracks: Track[] = [
   sentinelTrack,
   guitarlabTrack,
   beaconTrack,
+  wardenTrack,
   hermanTrack,
   calibreTrack,
   drydockTrack,

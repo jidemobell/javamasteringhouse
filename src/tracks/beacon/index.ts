@@ -35,11 +35,57 @@ mkdir -p relayd && cd relayd
 go mod init example.com/relayd
 go get github.com/prometheus/client_golang/prometheus@latest
 
+# go mod init and go get create NO Go files. Without this, \`go run .\` prints
+# "no Go files in ..." and exits. Create the entry point first.
+cat > main.go <<'EOF'
+package main
+
+import (
+	"log"
+	"net/http"
+	"time"
+)
+
+func main() {
+	cfg, err := LoadConfig()
+	if err != nil {
+		log.Fatalf("config: %v", err)
+	}
+
+	// Dependencies BEFORE the listener: anything assigned after
+	// ListenAndServe() never executes, and handlers panic on nil.
+	queue = NewQueue(cfg.QueueDepth, cfg.Workers)
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/ingest", instrument("/ingest", handleIngest))
+	mux.HandleFunc("/healthz", handleHealth)
+	mux.HandleFunc("/readyz", handleReady)
+	mux.Handle("/metrics", promhttp.Handler())
+
+	srv := &http.Server{
+		Addr:              ":" + cfg.Port,
+		Handler:           mux,
+		ReadHeaderTimeout: 5 * time.Second,
+	}
+
+	log.Printf("relayd listening on :%s", cfg.Port)
+	if err := srv.ListenAndServe(); err != nil {
+		log.Fatalf("listen: %v", err)
+	}
+}
+EOF
+
 go run .
 \`\`\`
 
+> **Compile order matters.** Write \`config.go\` → \`handler.go\` → \`health.go\` →
+> \`main.go\`. \`main.go\` references all three, so it is the last file that can
+> build — and the only file Phase 1 forgets to give you.
+>
 > The service does not need Prometheus at Phase 1 — the module is added now so
-> Phase 3 does not interrupt the flow. Go 1.21+ is assumed.`,
+> Phase 3 does not interrupt the flow. Go 1.21+ is assumed. The \`queue\`,
+> \`instrument\` and \`promhttp\` references in that \`main.go\` are added in Phases 2
+> and 3; delete those lines until you get there.`,
       tasks: [
         {
           id: 'load-config',
@@ -476,6 +522,29 @@ is the artifact.
 - ✅ \`select { case ch <- ev: … default: … }\`
 - ✅ The 503 response is fast — that is the point
 - ❌ \`ch <- ev\` unconditionally, then wondering why p99 tracks queue depth
+
+**You must also wire it into the handler, which this track never shows.** \`handleIngest\`
+is a package-level function and \`queue\` is a local variable in \`main\` — so
+\`queue.enqueue(ev)\` cannot compile until the queue is package-level:
+
+\`\`\`go
+// queue.go
+var queue *Queue                     // set once in main, before ListenAndServe
+
+// main.go — '=' not ':=', or you shadow the package var and stay nil
+queue = NewQueue(cfg.QueueDepth, cfg.Workers)
+
+// handler.go — replace the final WriteHeader(202) with:
+if !queue.enqueue(ev) {
+	w.Header().Set("Retry-After", "1")
+	http.Error(w, "queue full", http.StatusServiceUnavailable)
+	return
+}
+w.WriteHeader(http.StatusAccepted)
+\`\`\`
+
+Without this, the queue exists, no worker ever receives anything, and **no load test
+can ever produce a 503** — the buffer is never used, so it can never be full.
 `,
           samples: [
             {
@@ -977,6 +1046,62 @@ terraform destroy -var="env=dev"
 > apply. State can contain secrets in other providers; build the habit now.`,
       tasks: [
         {
+          id: 'dockerfile',
+          title: 'The image has to come from somewhere',
+          concepts: ['terraform-state'],
+          brief: `
+> 🧠 **\`docker_image { name = "relayd:latest" }\` with no \`build\` block means
+> *pull from Docker Hub* — and there is no such public image. A \`docker_image\`
+> resource needs something to point at.
+
+Write the Dockerfile first, then decide who runs \`docker build\`.
+
+- ✅ Multi-stage: compile in \`golang:1.2x-alpine\`, run on \`alpine\`
+- ✅ \`CGO_ENABLED=0\` for a static binary; run as non-root
+- ✅ \`go.mod\`/\`go.sum\` copied **before** \`*.go\` so the dependency layer caches
+- ❌ \`COPY . .\` — it ships your 8 MB binary and \`.terraform/\` as build context
+`,
+          samples: [
+            {
+              filename: 'Dockerfile',
+              language: 'dockerfile',
+              starter: `# TODO: build stage on golang:1.2x-alpine
+# TODO: copy go.mod + go.sum, run go mod download
+# TODO: copy *.go, build with CGO_ENABLED=0
+# TODO: runtime stage on alpine, non-root user
+`,
+              reference: `FROM golang:1.26-alpine AS build
+WORKDIR /src
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY *.go ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/relayd .
+
+FROM alpine:3.20
+RUN adduser -D -u 10001 relay
+COPY --from=build /out/relayd /usr/local/bin/relayd
+
+USER relay
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/relayd"]
+`,
+            },
+            {
+              filename: '.dockerignore',
+              language: 'plaintext',
+              starter: `# without this, the build context includes everything below
+`,
+              reference: `relayd
+infra/
+.git/
+*.tfstate*
+`,
+            },
+          ],
+        },
+        {
           id: 'first-apply',
           title: 'Network, image, container — in that order',
           concepts: ['terraform-state'],
@@ -1264,6 +1389,76 @@ docker run -d --name prometheus --network dev-relay \\
 > Scrape target inside the Docker network is \`dev-relayd:8080\`.`,
       tasks: [
         {
+          id: 'prometheus-config',
+          title: 'The scrape config nothing gives you',
+          concepts: ['sli-slo-sla'],
+          brief: `
+> 🧠 **Prometheus is a puller, so it needs to be told where to pull from.** The run
+> command mounts a config file that this track never provides.
+
+Write \`prom/prometheus.yml\` so that:
+
+- it scrapes \`dev-relayd:8080\` **by container name** — not \`localhost\`, which
+  inside the container means the container itself
+- it loads \`rules.yml\` through \`rule_files\`
+- retention is **longer than your longest window**
+
+- ✅ \`targets: ["dev-relayd:8080"]\` and \`--network dev-relay\` on both containers
+- ✅ \`--storage.tsdb.retention.time=30d\` — the default 15d breaks a 28d rate
+- ❌ \`localhost:8080\` — works on your laptop, silently scrapes nothing in Docker
+`,
+          samples: [
+            {
+              filename: 'prometheus.yml',
+              language: 'yaml',
+              starter: `global:
+  scrape_interval: 15s
+  evaluation_interval: 30s
+
+# TODO: load rules.yml
+rule_files:
+
+# TODO: scrape the relayd container by name
+scrape_configs:
+`,
+              reference: `global:
+  scrape_interval: 15s
+  evaluation_interval: 30s
+
+rule_files:
+  - /etc/prometheus/rules.yml
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: relayd
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["dev-relayd:8080"]
+`,
+            },
+            {
+              filename: 'run-prometheus.sh',
+              language: 'shell',
+              starter: `# the container's default CMD is replaced by anything you pass,
+# so all three flags have to be present
+`,
+              reference: `docker run -d --name prometheus \\
+  --network dev-relay \\
+  -p 9090:9090 \\
+  -v "$PWD/prom:/etc/prometheus:ro" \\
+  -v prom-data:/prometheus \\
+  prom/prometheus \\
+  --config.file=/etc/prometheus/prometheus.yml \\
+  --storage.tsdb.path=/prometheus \\
+  --storage.tsdb.retention.time=30d
+
+# args replace the image CMD, they do not append to it.
+# no named volume on /prometheus => retention is a lie; history dies with the container.
+`,
+            },
+          ],
+        },
+        {
           id: 'slo-document',
           title: 'Write the SLO before touching PromQL',
           concepts: ['sli-slo-sla', 'error-budgets'],
@@ -1403,6 +1598,32 @@ Use \`sum(rate(...)) / sum(rate(...))\`, with \`accepted\` over
           sum(rate(relayd_ingest_requests_total{outcome="accepted"}[1h]))
           /
           sum(rate(relayd_ingest_requests_total{outcome=~"accepted|rejected|error"}[1h]))
+
+      # The alerting windows. Phase 6 references these by name — if they are
+      # missing, every alert silently evaluates to no data and can never fire.
+      - record: relayd:sli_availability:ratio_5m
+        expr: |
+          sum(rate(relayd_ingest_requests_total{outcome="accepted"}[5m]))
+          /
+          sum(rate(relayd_ingest_requests_total{outcome=~"accepted|rejected|error"}[5m]))
+
+      - record: relayd:sli_availability:ratio_30m
+        expr: |
+          sum(rate(relayd_ingest_requests_total{outcome="accepted"}[30m]))
+          /
+          sum(rate(relayd_ingest_requests_total{outcome=~"accepted|rejected|error"}[30m]))
+
+      - record: relayd:sli_availability:ratio_6h
+        expr: |
+          sum(rate(relayd_ingest_requests_total{outcome="accepted"}[6h]))
+          /
+          sum(rate(relayd_ingest_requests_total{outcome=~"accepted|rejected|error"}[6h]))
+
+      - record: relayd:sli_latency:under_250ms:ratio_5m
+        expr: |
+          sum(rate(relayd_ingest_duration_seconds_bucket{le="0.25"}[5m]))
+          /
+          sum(rate(relayd_ingest_duration_seconds_count[5m]))
 
       - record: relayd:error_budget:remaining_ratio
         expr: |
@@ -1566,6 +1787,18 @@ answer.
           severity: ticket
         annotations:
           summary: "relayd error budget draining steadily"
+          runbook: "runbooks/relayd-availability.md"
+
+      # Not "burning" — simply not being scraped. A dead service produces no
+      # ratio at all, so every burn-rate alert above evaluates to nothing.
+      - alert: RelaydDown
+        expr: up{job="relayd"} == 0
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "relayd is not being scraped"
+          description: "Target down for 1m. Container died, network changed, or port closed."
           runbook: "runbooks/relayd-availability.md"
 `,
             },

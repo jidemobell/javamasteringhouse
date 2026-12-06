@@ -3,7 +3,8 @@
 //         'flux' (Spring WebFlux + Maven), 'sentinel' (Spring Security + Gradle),
 //         'forge' (AI tooling), 'guitarlab' (open-source Java), 'beacon' (SRE),
 //         'herman' (spec-driven smoke harness, Python), 'calibre' (analytics),
-//         'drydock' (Kubernetes + Helm + Ansible delivery).
+//         'drydock' (Kubernetes + Helm + Ansible delivery),
+//         'warden' (SNMP + Nagios + exporter: network device monitoring).
 // Concepts are first-class and shared across all tracks.
 
 export type TrackId =
@@ -14,6 +15,7 @@ export type TrackId =
   | 'forge'
   | 'guitarlab'
   | 'beacon'
+  | 'warden'
   | 'herman'
   | 'calibre'
   | 'drydock';

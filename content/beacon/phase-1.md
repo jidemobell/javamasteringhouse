@@ -26,6 +26,76 @@ flowchart LR
 
 ---
 
+### The picture: one reading, end to end
+
+Before any code, hold the whole service in your head as a scene. Everything else in
+this track is a detail of this picture.
+
+```mermaid
+flowchart LR
+    PI["Raspberry Pi<br/>in a kitchen<br/><i>21.4 °C</i>"]
+
+    subgraph R["relayd :8080"]
+        direction TB
+        V{"valid?"}
+        Q[["queue<br/>depth 256"]]
+        W["4 workers"]
+        C(["counter +1"])
+    end
+
+    SCR["scraper<br/>every 15 s"]
+    NB[("notebook<br/>30 days of numbers")]
+    ASK["someone asks<br/>&quot;were we healthy?&quot;"]
+
+    PI -->|"POST /ingest"| V
+    V -->|"no"| E400["400<br/><i>client's fault</i>"]
+    V -->|"yes"| Q
+    Q -->|"full"| E503["503 + Retry-After<br/><i>our capacity limit</i>"]
+    Q --> W
+    W --> C
+    C --> SCR
+    SCR --> NB
+    NB --> ASK
+
+    classDef phys fill:#0e2a2e,stroke:#22d3ee,stroke-width:2px,color:#a5f3fc
+    classDef meter fill:#1e293b,stroke:#475569,color:#cbd5e1
+    class PI,ASK phys
+    class NB,SCR meter
+```
+
+Read it as a sentence:
+
+> A Raspberry Pi in a kitchen posts a temperature reading. `relayd` validates it — or
+> says **400** if the device sent nonsense. It drops it in a queue — or says **503**
+> if the queue is full, which is *our* limit, not the device's fault. One of four
+> workers picks it up and a counter goes up by one. Every fifteen seconds a scraper
+> copies that counter into a notebook. After a month, someone asks *"were we
+> healthy?"* — and the notebook answers.
+
+**Two exits, and they are different.** `400` is the client's problem; `503` is ours.
+Almost every design decision in Phases 3–6 comes from keeping those two apart.
+
+### Who does each step
+
+The same journey, with the actor named. This column is the real lesson: **the first
+five steps are code you wrote; the last three belong to somebody else.**
+
+| # | Step | Who does it | If it quietly stops, who notices? |
+|---|---|---|---|
+| 1 | posts a reading | the device — sensor firmware | nobody, until the metric flatlines |
+| 2 | validates, replies 400 | `handleIngest` — your code | you, in the `invalid` counter |
+| 3 | queues, replies 503 | `Queue` + `QUEUE_DEPTH` config | you, in the `rejected` counter |
+| 4 | picks it up | one of `WORKERS` goroutines | you, via `queue_depth` |
+| 5 | increments a counter | `count()` — `client_golang` | **nobody** — a counter that never moves looks like no traffic |
+| 6 | scrapes every 15 s | **Prometheus** — a separate process | Prometheus, as `up == 0` |
+| 7 | keeps the notebook | **Prometheus TSDB** — a disk | nobody, until you need history you no longer have |
+| 8 | asks "were we healthy?" | you, at 3am, or a dashboard | the customer |
+
+Steps 1–5 are yours and are covered by your own metrics. Steps 6–8 are the
+*observability* system, and it can fail independently — which is why it gets its own
+liveness check. **A service whose metrics stopped is indistinguishable from a service
+with no traffic, unless something is watching the watcher.**
+
 ### Three things to see instantly
 
 > 🧠 **Go's error handling is not boilerplate — it is the design.** A function that

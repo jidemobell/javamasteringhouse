@@ -74,6 +74,31 @@ one service — and it is more than most teams have.
 That last row is the most instructive: **a slow service is often "available"**. If
 your only SLO is availability, you have chosen not to care about latency.
 
+### Two things must be true before row 1 means anything
+
+**The container must not self-heal.** `restart = "unless-stopped"` in Phase 4 makes
+Docker resurrect it within seconds, so the outage never becomes measurable. Set
+`restart = "no"` while injecting faults.
+
+**A burn-rate alert cannot fire on a dead service.** No scrape means no ratio, and
+`1 - <nothing>` is not greater than a threshold — it is empty. A total outage is
+therefore *invisible* to the two alerts above. That is what an `up == 0` alert is
+for:
+
+```yaml
+- alert: RelaydDown
+  expr: up{job="relayd"} == 0
+  for: 1m
+  labels:
+    severity: page
+```
+
+Noticing the difference between **"failing"** and **"unobservable"** is the most
+transferable idea in this phase — and the one most monitoring estates get wrong,
+because a silent alert looks exactly like a healthy one.
+
+### Inject three faults — predict before you run
+
 ### The three artifacts
 
 1. **Runbook** — symptom → first check → likely cause → action → escalation.
