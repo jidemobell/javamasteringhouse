@@ -8,6 +8,8 @@ import { hermanTrack } from './herman';
 import { calibreTrack } from './calibre';
 import { drydockTrack } from './drydock';
 import { wardenTrack } from './warden';
+import { signalTrack } from './signal';
+import { relayTrack } from './relay';
 
 // Public tracks. Everything here is safe to ship.
 const publicTracks: Track[] = [
@@ -19,6 +21,8 @@ const publicTracks: Track[] = [
   hermanTrack,
   calibreTrack,
   drydockTrack,
+  signalTrack,
+  relayTrack,
 ];
 
 // Dev-only tracks come through an alias that resolves to an empty list in production.

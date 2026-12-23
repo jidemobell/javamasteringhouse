@@ -1,0 +1,262 @@
+import type { Track } from '../../types';
+
+import phase1Md from '../../../content/signal/phase-1.md?raw';
+import phase2Md from '../../../content/signal/phase-2.md?raw';
+import phase3Md from '../../../content/signal/phase-3.md?raw';
+import phase4Md from '../../../content/signal/phase-4.md?raw';
+import phase5Md from '../../../content/signal/phase-5.md?raw';
+
+import evalStarter from '../../../content/signal/samples/phase1-eval-contract.starter.md?raw';
+import evalReference from '../../../content/signal/samples/phase1-eval-contract.reference.md?raw';
+import rulesStarter from '../../../content/signal/samples/phase1-rules-baseline.starter.py?raw';
+import rulesReference from '../../../content/signal/samples/phase1-rules-baseline.reference.py?raw';
+import classifierStarter from '../../../content/signal/samples/phase2-classifier.starter.py?raw';
+import classifierReference from '../../../content/signal/samples/phase2-classifier.reference.py?raw';
+import retrieveStarter from '../../../content/signal/samples/phase3-retrieval.starter.py?raw';
+import retrieveReference from '../../../content/signal/samples/phase3-retrieval.reference.py?raw';
+import toolsStarter from '../../../content/signal/samples/phase4-tools.starter.py?raw';
+import toolsReference from '../../../content/signal/samples/phase4-tools.reference.py?raw';
+import agentStarter from '../../../content/signal/samples/phase5-agent.starter.py?raw';
+import agentReference from '../../../content/signal/samples/phase5-agent.reference.py?raw';
+
+// Track — Switchboard I / Signal: The Night Shift (From Problem to Agent)
+// One-person incident desk. Rules baseline -> small classifier -> retrieval ->
+// deterministic tools -> an agent loop with guardrails. Local-first: every phase
+// runs without a paid API; model steps work with a deterministic mock and optionally
+// a small local Ollama model.
+
+const setup = `~~~bash
+mkdir -p ~/signal-lab && cd ~/signal-lab
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install --upgrade pip
+~~~`;
+
+export const signalTrack: Track = {
+  id: 'signal',
+  name: 'Signal — The Night Shift (From Problem to Agent)',
+  tagline:
+    'One incident desk, five escalations: rules -> classifier -> retrieval -> tools -> an agent that knows when to stop.',
+  description:
+    'Switchboard I. A scenario-driven path from a problem with no model to a small, traced agent with tools and guardrails. Python, VS Code, no paid API.',
+  mode: 'phased',
+  phases: [
+    {
+      id: 'phase-1',
+      index: 1,
+      title: 'The Problem Before the Model',
+      subtitle: 'Write the evaluation contract and a rules baseline',
+      difficulty: 'entry',
+      concepts: ['evaluation-contract', 'determinism'],
+      overview: phase1Md,
+      runInstructions: `${setup}
+
+No model and no extra packages needed this phase. Put the two files in ~/signal-lab and run:
+
+~~~bash
+python rules_baseline.py
+~~~`,
+      tasks: [
+        {
+          id: 'write-evaluation-contract',
+          title: 'Write the evaluation contract',
+          concepts: ['evaluation-contract'],
+          brief: `
+> 🧠 **Concept — The Evaluation Contract**
+
+Before any model exists, decide what "better" means: labels, cost of mistakes, baseline,
+metrics, pass mark, and when the system must refuse.
+
+Fill in **every** section. A contract without a numeric pass mark is decoration. Keep it
+to one page — a stranger should be able to label new tickets from it.
+`,
+          samples: [
+            {
+              filename: 'eval_contract.md',
+              language: 'markdown',
+              starter: evalStarter,
+              reference: evalReference,
+            },
+          ],
+        },
+        {
+          id: 'rules-baseline',
+          title: 'Build the rules baseline',
+          concepts: ['determinism', 'evaluation-contract'],
+          brief: `
+Write the dumbest honest classifier: ordered keyword rules. No ML, no API. Score it on
+the synthetic tickets and report accuracy and **P1 recall**.
+
+Expected: rules are transparent, catch the obvious cases, and fail on phrasing they did
+not anticipate. Write down two failures you would fix next.
+`,
+          samples: [
+            {
+              filename: 'rules_baseline.py',
+              language: 'python',
+              starter: rulesStarter,
+              reference: rulesReference,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'phase-2',
+      index: 2,
+      title: 'From Rules to a Model',
+      subtitle: 'A small classifier on the same labels and contract',
+      difficulty: 'entry',
+      concepts: ['evaluation-contract'],
+      overview: phase2Md,
+      runInstructions: `${setup}
+
+~~~bash
+python -m pip install scikit-learn
+python classifier.py
+~~~`,
+      tasks: [
+        {
+          id: 'train-small-classifier',
+          title: 'Train a small classifier and compare it with rules',
+          concepts: ['evaluation-contract'],
+          brief: `
+Use TF-IDF + logistic regression on the same synthetic tickets. Report the confusion
+matrix and macro F1 against the rules baseline.
+
+Do not celebrate a higher accuracy. Name where the classifier fails confidently and
+whether the cost is acceptable under your contract.
+`,
+          samples: [
+            {
+              filename: 'classifier.py',
+              language: 'python',
+              starter: classifierStarter,
+              reference: classifierReference,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'phase-3',
+      index: 3,
+      title: 'Ground It in the Runbook',
+      subtitle: 'Retrieve, threshold, cite — or say unknown',
+      difficulty: 'intermediate',
+      concepts: ['retrieval-grounding'],
+      overview: phase3Md,
+      runInstructions: `${setup}
+
+~~~bash
+python -m pip install scikit-learn
+python retrieve.py
+~~~`,
+      tasks: [
+        {
+          id: 'retrieval-baseline',
+          title: 'Build a retrieval baseline with an unknown threshold',
+          concepts: ['retrieval-grounding'],
+          brief: `
+Score runbook passages against the question. Return the best id and score. If the best
+score is below a fixed threshold, return UNKNOWN — do not answer.
+
+Test at least one in-scope and one out-of-scope question. The out-of-scope answer must
+be UNKNOWN.
+`,
+          samples: [
+            {
+              filename: 'retrieve.py',
+              language: 'python',
+              starter: retrieveStarter,
+              reference: retrieveReference,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'phase-4',
+      index: 4,
+      title: 'Give the Model Hands',
+      subtitle: 'A tool registry, schemas, permissions and a trace',
+      difficulty: 'intermediate',
+      concepts: ['tool-calling', 'trust-boundary'],
+      overview: phase4Md,
+      runInstructions: `${setup}
+
+This phase runs with plain Python. If you want to try a local model later:
+
+~~~bash
+# optional, free and local
+brew install ollama && ollama serve
+ollama pull qwen2.5:3b
+export OLLAMA_HOST=http://127.0.0.1:11434
+~~~
+
+~~~bash
+python tools.py
+~~~`,
+      tasks: [
+        {
+          id: 'tool-registry',
+          title: 'Build a tool registry that refuses unsafe calls',
+          concepts: ['tool-calling', 'trust-boundary'],
+          brief: `
+The model may choose a tool by name and pass JSON arguments. Only deterministic code
+executes it. Validate the tool name, parse arguments as JSON, enforce permissions for
+mutating tools, and log a trace line.
+
+Verify that an unknown tool and an unapproved mutation are refused.
+`,
+          samples: [
+            {
+              filename: 'tools.py',
+              language: 'python',
+              starter: toolsStarter,
+              reference: toolsReference,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'phase-5',
+      index: 5,
+      title: 'Close the Loop',
+      subtitle: 'Plan, act, observe, verify — with limits and escalation',
+      difficulty: 'advanced',
+      concepts: ['agent-loop', 'tool-calling', 'trust-boundary'],
+      overview: phase5Md,
+      runInstructions: `${setup}
+
+~~~bash
+# Deterministic mock path needs no model:
+python agent.py
+~~~
+
+Optional: swap the planner for a local Ollama model behind the same interface.`,
+      tasks: [
+        {
+          id: 'agent-loop',
+          title: 'Build the agent loop and survive a prompt injection',
+          concepts: ['agent-loop', 'tool-calling', 'trust-boundary'],
+          brief: `
+Loop at most MAX_STEPS times: plan -> act (tool) -> observe -> update state. Stop when
+the goal is met, the budget is spent, or the ticket contains an instruction that tries
+to change the policy — then escalate.
+
+Success is a readable trace: what it decided, called, observed, and why it stopped.
+`,
+          samples: [
+            {
+              filename: 'agent.py',
+              language: 'python',
+              starter: agentStarter,
+              reference: agentReference,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};

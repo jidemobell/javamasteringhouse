@@ -11,6 +11,8 @@ only — no `int x = 5` lessons.
 | **Sentinel — Spring Security + Gradle** | Phased | self-contained |
 | **GuitarLab — Enhancing an Open-Source Java App** | Phased (1 → 3) | `code_files/JJazzLab/` |
 | **Beacon — SRE Reliability Lab** | Phased (1 → 6) | self-contained (Go + Terraform) |
+| **Signal — The Night Shift (From Problem to Agent)** | Phased (1 → 5) | self-contained (Python; Switchboard I) |
+| **Relay — The Handshake (Agents to Agents, Tools and MCP)** | Phased (1 → 5) | self-contained (Python; Switchboard II) |
 
 All tracks link into the same **Concept Library** (Template Method, Race
 Conditions, Deadlocks, ExecutorService, Builder, Generics, Health Checks, plus the

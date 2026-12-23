@@ -40,6 +40,11 @@ import immutableArtifactMd from '../../content/concepts/immutable-artifact.md?ra
 import releaseStateMd from '../../content/concepts/release-state.md?raw';
 import valuesPrecedenceMd from '../../content/concepts/values-precedence.md?raw';
 import driftDetectionMd from '../../content/concepts/drift-detection.md?raw';
+import evaluationContractMd from '../../content/concepts/evaluation-contract.md?raw';
+import retrievalGroundingMd from '../../content/concepts/retrieval-grounding.md?raw';
+import toolCallingMd from '../../content/concepts/tool-calling.md?raw';
+import agentHandoffMd from '../../content/concepts/agent-handoff.md?raw';
+import mcpProtocolMd from '../../content/concepts/mcp-protocol.md?raw';
 
 export const concepts: Concept[] = [
   {
@@ -561,6 +566,57 @@ That gap is what the exporter-and-time-series model closed.`,
     appearsIn: [
       { trackId: 'warden', phaseId: 'phase-2', taskId: 'check-snmp-thresholds' },
       { trackId: 'warden', phaseId: 'phase-3', taskId: 'count-the-storm' },
+    ],
+  },
+  {
+    id: 'evaluation-contract',
+    title: 'The Evaluation Contract',
+    oneLiner: 'Labels, costs, baseline, metrics, pass mark — fixed before any model exists.',
+    category: 'practice',
+    body: evaluationContractMd,
+    appearsIn: [
+      { trackId: 'signal', phaseId: 'phase-1', taskId: 'write-evaluation-contract' },
+    ],
+  },
+  {
+    id: 'retrieval-grounding',
+    title: 'Retrieval Grounding',
+    oneLiner: 'Retrieve, threshold, cite — or say unknown and ask a human.',
+    category: 'practice',
+    body: retrievalGroundingMd,
+    appearsIn: [
+      { trackId: 'signal', phaseId: 'phase-3', taskId: 'retrieval-baseline' },
+    ],
+  },
+  {
+    id: 'tool-calling',
+    title: 'Tool Calling',
+    oneLiner: 'The model proposes; a registry validates; deterministic code executes; the trace records it.',
+    category: 'architecture',
+    body: toolCallingMd,
+    appearsIn: [
+      { trackId: 'signal', phaseId: 'phase-4', taskId: 'tool-registry' },
+    ],
+  },
+  {
+    id: 'agent-handoff',
+    title: 'Agent Handoff',
+    oneLiner: 'Delegation is a protocol: request, capability, result, bounds — never permission you do not own.',
+    category: 'architecture',
+    body: agentHandoffMd,
+    appearsIn: [
+      { trackId: 'relay', phaseId: 'phase-2', taskId: 'handoff-protocol' },
+    ],
+  },
+  {
+    id: 'mcp-protocol',
+    title: 'Model Context Protocol (MCP)',
+    oneLiner: 'A wire protocol for capability discovery: host/client, server, tools, resources — and your permissions.',
+    category: 'architecture',
+    body: mcpProtocolMd,
+    appearsIn: [
+      { trackId: 'relay', phaseId: 'phase-3', taskId: 'inspect-mcp' },
+      { trackId: 'relay', phaseId: 'phase-4', taskId: 'build-mcp-server' },
     ],
   },
 ];

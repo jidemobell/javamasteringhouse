@@ -18,7 +18,9 @@ export type TrackId =
   | 'warden'
   | 'herman'
   | 'calibre'
-  | 'drydock';
+  | 'drydock'
+  | 'signal'
+  | 'relay';
 export type Difficulty = 'entry' | 'mid' | 'intermediate' | 'advanced';
 
 export interface ConceptRef {
