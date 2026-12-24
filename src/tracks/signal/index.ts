@@ -56,7 +56,9 @@ mkdir -p ~/signal-lab && cd ~/signal-lab
 ~~~
 
 Create these two files in ~/signal-lab by copying the starter code from the tasks
-on the left:
+on the left. **The starter is visible in two places when you select a task:** under
+the task brief in a copyable *Starter code* block, and preloaded in the editor pane on
+the right. Click **Copy starter** and paste into a file, or copy the block by hand:
 
 | File | From task | What it is |
 |---|---|---|

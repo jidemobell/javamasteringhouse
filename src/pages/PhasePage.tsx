@@ -8,6 +8,38 @@ import { CodeEditor } from '../components/CodeEditor';
 import { track } from '../lib/analytics';
 import type { TrackId } from '../types';
 
+
+function StarterBlock({ filename, language, code }: { filename: string; language: string; code: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // clipboard may be unavailable in some webviews; the block is still selectable
+    }
+  };
+  return (
+    <div className="mt-4 rounded border border-ink-800 bg-ink-900">
+      <div className="flex items-center justify-between px-3 py-2 border-b border-ink-800">
+        <span className="text-xs font-mono text-slate-400">
+          Starter code · {filename} · {language}
+        </span>
+        <button
+          onClick={copy}
+          className="text-xs px-2 py-1 rounded border border-ink-800 text-slate-300 hover:bg-ink-800"
+        >
+          {copied ? 'Copied' : 'Copy starter'}
+        </button>
+      </div>
+      <pre className="p-3 text-xs font-mono text-slate-200 overflow-x-auto whitespace-pre leading-relaxed">
+        {code}
+      </pre>
+    </div>
+  );
+}
+
 export function PhasePage() {
   const { trackId, phaseId } = useParams<{ trackId: TrackId; phaseId: string }>();
   const trackData = trackId ? tracksById[trackId] : undefined;
@@ -154,6 +186,13 @@ export function PhasePage() {
                 <ConceptChips ids={activeTask.concepts} className="mb-3" />
               )}
               <Markdown source={activeTask.brief} />
+              {activeTask.samples[0] && (
+                <StarterBlock
+                  filename={activeTask.samples[0].filename}
+                  language={activeTask.samples[0].language}
+                  code={activeTask.samples[0].starter}
+                />
+              )}
             </div>
           )}
         </div>
