@@ -15,3 +15,6 @@ src/tracks/forge/
 content/miniasm/
 content/meridian/
 src/tracks/miniasm/
+
+__pycache__/
+*.pyc
