@@ -41,6 +41,8 @@ import releaseStateMd from '../../content/concepts/release-state.md?raw';
 import valuesPrecedenceMd from '../../content/concepts/values-precedence.md?raw';
 import driftDetectionMd from '../../content/concepts/drift-detection.md?raw';
 import evaluationContractMd from '../../content/concepts/evaluation-contract.md?raw';
+import tfIdfMd from '../../content/concepts/tf-idf.md?raw';
+import logisticRegressionMd from '../../content/concepts/logistic-regression.md?raw';
 import retrievalGroundingMd from '../../content/concepts/retrieval-grounding.md?raw';
 import toolCallingMd from '../../content/concepts/tool-calling.md?raw';
 import agentHandoffMd from '../../content/concepts/agent-handoff.md?raw';
@@ -576,6 +578,26 @@ That gap is what the exporter-and-time-series model closed.`,
     body: evaluationContractMd,
     appearsIn: [
       { trackId: 'signal', phaseId: 'phase-1', taskId: 'write-evaluation-contract' },
+    ],
+  },
+  {
+    id: 'tf-idf',
+    title: 'TF-IDF',
+    oneLiner: 'Weight every word by how often it is in this ticket × how rare it is across all tickets.',
+    category: 'practice',
+    body: tfIdfMd,
+    appearsIn: [
+      { trackId: 'signal', phaseId: 'phase-2', taskId: 'train-small-classifier' },
+    ],
+  },
+  {
+    id: 'logistic-regression',
+    title: 'Logistic Regression',
+    oneLiner: 'Linear scores into softmax probabilities — weights learned from labelled tickets, not hand-written.',
+    category: 'practice',
+    body: logisticRegressionMd,
+    appearsIn: [
+      { trackId: 'signal', phaseId: 'phase-2', taskId: 'train-small-classifier' },
     ],
   },
   {

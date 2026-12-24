@@ -10,6 +10,6 @@ and name the costly errors, not just accuracy.
 
 ## Local-first
 
-Use `scikit-learn` with a simple bag-of-words model (Naive Bayes or logistic
-regression). No GPU, no keys, runs in seconds. If you later swap in an LLM, you will
+Use `scikit-learn` with a simple bag-of-words model (Naive Bayes or
+[logistic regression](/concepts/logistic-regression)). No GPU, no keys, runs in seconds. If you later swap in an LLM, you will
 have a measured baseline to compare against.

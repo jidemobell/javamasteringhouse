@@ -148,7 +148,7 @@ add one phrased like a real stressed human would write it.
       title: 'From Rules to a Model',
       subtitle: 'A small classifier on the same labels and contract',
       difficulty: 'entry',
-      concepts: ['evaluation-contract'],
+      concepts: ['evaluation-contract', 'tf-idf', 'logistic-regression'],
       overview: phase2Md,
       runInstructions: `${setup}
 
@@ -162,9 +162,10 @@ python classifier.py
         {
           id: 'train-small-classifier',
           title: 'Train a small classifier and compare it with rules',
-          concepts: ['evaluation-contract'],
+          concepts: ['evaluation-contract', 'tf-idf', 'logistic-regression'],
           brief: `
-Use TF-IDF + logistic regression on the same synthetic tickets. Report the confusion
+Use [TF-IDF](/concepts/tf-idf) + [logistic regression](/concepts/logistic-regression)
+on the same synthetic tickets. Report the confusion
 matrix and macro F1 against the rules baseline.
 
 Do not celebrate a higher accuracy. Name where the classifier fails confidently and
