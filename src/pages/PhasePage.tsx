@@ -99,7 +99,47 @@ export function PhasePage() {
       {/* Body: brief left, editor right (when a task is active) */}
       <div className="flex-1 min-h-0 flex">
         <div className="w-[480px] shrink-0 overflow-y-auto border-r border-ink-800 p-6">
-          <Markdown source={phase.overview} />
+          {phase.tasks.length > 0 && (
+            <div className="mb-6">
+              <div className="text-xs uppercase tracking-wider text-slate-500 mb-2">
+                Tasks
+              </div>
+              <div className="space-y-1">
+                {phase.tasks.map((t) => (
+                  <button
+                    key={t.id}
+                    onClick={() => setActiveTaskId(t.id)}
+                    className={`w-full text-left px-3 py-2 rounded text-sm border ${
+                      activeTaskId === t.id
+                        ? 'border-accent/50 bg-accent/10 text-accent'
+                        : 'border-ink-800 bg-ink-900 text-slate-300 hover:border-slate-700'
+                    }`}
+                  >
+                    {t.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTask && (
+            <div className="mb-6 pt-5 border-t border-ink-800">
+              <h3 className="text-base font-semibold text-slate-100 mb-2">
+                {activeTask.title}
+              </h3>
+              {activeTask.concepts.length > 0 && (
+                <ConceptChips ids={activeTask.concepts} className="mb-3" />
+              )}
+              <Markdown source={activeTask.brief} />
+              {activeTask.samples[0] && (
+                <StarterBlock
+                  filename={activeTask.samples[0].filename}
+                  language={activeTask.samples[0].language}
+                  code={activeTask.samples[0].starter}
+                />
+              )}
+            </div>
+          )}
 
           {phase.runInstructions && (
             <div className="mt-6 rounded border border-ink-800 bg-ink-900/60">
@@ -154,47 +194,12 @@ export function PhasePage() {
             </div>
           )}
 
-          {phase.tasks.length > 0 && (
-            <div className="mt-6">
-              <div className="text-xs uppercase tracking-wider text-slate-500 mb-2">
-                Tasks
-              </div>
-              <div className="space-y-1">
-                {phase.tasks.map((t) => (
-                  <button
-                    key={t.id}
-                    onClick={() => setActiveTaskId(t.id)}
-                    className={`w-full text-left px-3 py-2 rounded text-sm border ${
-                      activeTaskId === t.id
-                        ? 'border-accent/50 bg-accent/10 text-accent'
-                        : 'border-ink-800 bg-ink-900 text-slate-300 hover:border-slate-700'
-                    }`}
-                  >
-                    {t.title}
-                  </button>
-                ))}
-              </div>
+          <div className="mt-6 pt-6 border-t border-ink-800">
+            <div className="text-xs uppercase tracking-wider text-slate-500 mb-3">
+              Phase overview
             </div>
-          )}
-
-          {activeTask && (
-            <div className="mt-6 pt-6 border-t border-ink-800">
-              <h3 className="text-base font-semibold text-slate-100 mb-2">
-                {activeTask.title}
-              </h3>
-              {activeTask.concepts.length > 0 && (
-                <ConceptChips ids={activeTask.concepts} className="mb-3" />
-              )}
-              <Markdown source={activeTask.brief} />
-              {activeTask.samples[0] && (
-                <StarterBlock
-                  filename={activeTask.samples[0].filename}
-                  language={activeTask.samples[0].language}
-                  code={activeTask.samples[0].starter}
-                />
-              )}
-            </div>
-          )}
+            <Markdown source={phase.overview} />
+          </div>
         </div>
 
         <div className="flex-1 min-w-0 p-4">
