@@ -24,11 +24,11 @@ TEST = [
     ("P3", "not sure if I need a new keyboard"),
 ]
 
-texts, labels = zip(*TRAIN)
+labels, texts = zip(*TRAIN)
 model = make_pipeline(TfidfVectorizer(ngram_range=(1, 2)), LogisticRegression(max_iter=1000, class_weight="balanced"))
 model.fit(texts, labels)
 
-test_texts, truth = zip(*TEST)
+truth, test_texts = zip(*TEST)
 pred = model.predict(test_texts)
 print("accuracy:", sum(a == b for a, b in zip(truth, pred)), "/", len(truth))
 print(classification_report(truth, pred, labels=["P1", "P2", "P3"], zero_division=0))

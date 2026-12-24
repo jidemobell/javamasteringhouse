@@ -1,7 +1,10 @@
 """Wrap the Night Shift domain as a small MCP server (illustrative)."""
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as _Server
+except ImportError:  # mcp 1.x
+    from mcp.server.fastmcp import FastMCP as _Server
 
-mcp = FastMCP("night-shift-domain")
+mcp = _Server("night-shift-domain")
 
 # TODO: expose a read-only runbook resource and a lookup_service tool.
 # Add create_ticket only with explicit permission/audit.

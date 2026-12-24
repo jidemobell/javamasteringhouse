@@ -248,6 +248,10 @@ executes it. Validate the tool name, parse arguments as JSON, enforce permission
 mutating tools, and log a trace line.
 
 Verify that an unknown tool and an unapproved mutation are refused.
+
+The untouched starter returns a {'error': 'unimplemented'} dict for any call — that is
+the stub floor. Replace call_tool with the registry, JSON validation and permission
+check before testing real tools.
 `,
           samples: [
             {

@@ -1,7 +1,10 @@
 """Wrap the Night Shift domain as a small MCP server (illustrative)."""
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as _Server
+except ImportError:  # mcp 1.x
+    from mcp.server.fastmcp import FastMCP as _Server
 
-mcp = FastMCP("night-shift-domain")
+mcp = _Server("night-shift-domain")
 
 RUNBOOKS = {
     "records": "If nothing saves at the front desk, check the records service health page. If all clinics are affected, page on-call immediately.",

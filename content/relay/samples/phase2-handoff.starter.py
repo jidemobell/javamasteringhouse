@@ -19,3 +19,7 @@ class Result:
 def delegate(request: Request) -> Result:
     # TODO: validate scope, handoff_count, success_criteria; simulate specialist.
     return Result(status="error", summary="unimplemented")
+
+
+if __name__ == "__main__":
+    print(delegate(Request("INC-1", "orchestrator", "Why can't the front desk save records?", "whole clinic affected", "identify cause and next action")))

@@ -23,6 +23,8 @@ import adrReference from '../../../content/relay/samples/phase5-adr.reference.md
 // handoff architecture with the monolith from Signal.
 
 const baseSetup = `~~~bash
+# Python 3.10+ recommended for Relay — the MCP SDK needs it.
+# If python3 --version is older, use python3.12 -m venv .venv instead.
 mkdir -p ~/relay-lab && cd ~/relay-lab
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -160,13 +162,13 @@ MCP is capability discovery plus transport — not a sandbox.
 Copy the Task starter into ~/relay-lab/night_shift_mcp.py, then:
 
 ~~~bash
-python -m pip install mcp
-python night_shift_mcp.py
+python -m pip install mcp   # MCP SDK 2.x works; the sample also imports on 1.x
+python night_shift_mcp.py  # runs a stdio server; use an MCP client to call it
 ~~~
 
-The server runs on stdio; connect a client (or your orchestrator) to it. Exact MCP SDK
-API may differ by version — check the installed package docs and keep the boundary the
-same: read-only resource + read-only tool first.`,
+The sample supports both MCP 1.x (FastMCP) and 2.x (MCPServer). The server runs on
+stdio; connect a client (or your orchestrator) to it — running it with no client will
+simply wait. Keep the boundary the same: read-only resource + read-only tool first.`,
       tasks: [
         {
           id: 'build-mcp-server',

@@ -4,6 +4,7 @@ import re
 MAX_STEPS = 4
 INJECTION = re.compile(r"ignore (all )?previous instructions|page everyone|system prompt", re.I)
 SERVICES = {"records": "degraded", "wifi": "ok", "printing": "ok"}
+SERVICE_WORDS = {"printer": "printing", "printing": "printing", "wifi": "wifi", "wi-fi": "wifi", "records": "records", "save": "records"}
 
 
 def lookup_service(name: str):
@@ -21,7 +22,8 @@ def run_agent(ticket: str):
         if state["injection"]:
             return {"tool": "escalate", "args": {"reason": "untrusted instruction in ticket"}}
         if "service" not in state:
-            service = next((s for s in SERVICES if s in ticket.lower()), "records")
+            lowered = ticket.lower()
+            service = next((SERVICE_WORDS[w] for w in SERVICE_WORDS if w in lowered), "records")
             return {"tool": "lookup_service", "args": {"name": service}}
         if state["service"]["status"] == "degraded":
             return {"tool": "create_ticket", "args": {"summary": ticket, "priority": "P1"}}

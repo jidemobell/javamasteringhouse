@@ -7,6 +7,8 @@ TOOLS = {
 
 def call_tool(name: str, raw_args: str):
     # TODO: validate name and parse JSON args; never eval(); log the call.
-    raise NotImplementedError
+    return {"error": "unimplemented"}
 
-print(json.dumps(call_tool("lookup_service", '{"name": "records"}')))
+
+if __name__ == "__main__":
+    print(call_tool("lookup_service", '{"name": "records"}'))
