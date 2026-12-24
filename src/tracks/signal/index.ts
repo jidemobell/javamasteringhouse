@@ -73,13 +73,15 @@ that score the tickets. Later models must beat it.
 python3 rules_baseline.py
 ~~~
 
-Expected shape of output (your numbers may differ):
+The untouched starter returns P3 for every ticket, so it prints:
 
 ~~~text
-confusion (rows truth, cols predicted): {...}
-accuracy=0.83  P1 recall=1.00
-hard case: P1
-~~~`,
+accuracy=0.33  P1 recall=0.00
+hard case: P3
+~~~
+
+That is expected — it is the stub floor. After you add your tickets and keyword rules,
+the same script should print an accuracy, a P1 recall (aim for 1.00) and a hard case of P1.`,
       tasks: [
         {
           id: 'write-evaluation-contract',
@@ -117,8 +119,10 @@ Here that is hand-written keyword rules in plain Python.
 3. Run python3 rules_baseline.py.
 4. Report accuracy and **P1 recall**, then note two tickets the rules get wrong.
 
-No ML, no API. If the rules are already perfect on your ticket set, your tickets are
-too easy — add one phrased like a real stressed human would write it.
+The untouched starter always returns P3: it prints accuracy around 0.33 and P1
+recall 0.00. That is expected. No ML, no API. If your finished rules are perfect on
+your ticket set, your tickets are too easy — add one phrased like a real stressed
+human would write it.
 `,
           samples: [
             {

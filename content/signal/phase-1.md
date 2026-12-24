@@ -61,13 +61,30 @@ Step by step:
 
 ## What you should see
 
-Something like this (numbers will differ with your ticket set):
+**With the starter untouched**, `classify()` always returns `P3`. That stub is
+expected to score badly:
+
+```text
+confusion (rows truth, cols predicted): {...P1: {P1: 0, P2: 0, P3: 3}...}
+accuracy=0.33  P1 recall=0.00
+hard case: P3
+```
+
+That is your floor: a system that labels everything P3 catches every P3 and misses
+every P1. Under the contract, missed P1 is the most expensive failure.
+
+**Once you add your tickets and rules**, the same script should print something like
+this (numbers differ with your ticket set — the reference gets these on 12 tickets):
 
 ```text
 confusion (rows truth, cols predicted): {...}
 accuracy=0.83  P1 recall=1.00
 hard case: P1
 ```
+
+If your finished rules still score `P1 recall=0.00`, you have not written the P1
+rules yet. If they score 1.00 accuracy on your own tickets, your ticket set is too
+easy — add awkward phrasing like a stressed human would write.
 
 ## How you know Phase 1 is done
 
