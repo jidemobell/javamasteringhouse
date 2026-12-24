@@ -14,19 +14,64 @@ For this track you will build the desk's assistant in five steps:
 5. **Close the loop** — an agent that plans, acts, observes, verifies and knows when
    to stop or escalate.
 
-The scenario is deliberately small. There is no production data and no paid API.
-Everything runs with Python in VS Code; the model steps work with a deterministic
-mock and, optionally, a small local Ollama model.
+## What is a baseline?
 
-## Why start without a model
+A **baseline** is the dumbest honest system you can build before adding any
+intelligence. It is the fixed reference point everything later is measured against.
 
-A language model is persuasive before it is correct. The only way to tell whether it
-helped is to have a baseline and a fixed evaluation before it arrives. So Phase 1
-forbids AI: write down the labels, the cost of each mistake, and what a dumb set of
-`if` statements scores. Everything later must beat that honestly — or say why not.
+In this phase the baseline is **`rules_baseline.py`**: a small Python file with
+hand-written `if` statements that look for keywords such as `down`, `cannot save`
+and `everyone`, and return `P1`, `P2` or `P3`. No training, no model, no API.
 
-## What Phase 1 delivers
+Why bother:
 
-- an **evaluation contract**: labels, metrics, costs, pass mark;
-- a **rules baseline** scored against 40 synthetic night-shift tickets;
-- a short written list of cases where rules fail and why.
+- If a later model cannot beat the rules, it added complexity, not value.
+- When a model does beat the rules, you can point at exactly which tickets it fixed
+  and which it broke.
+
+## What you will do
+
+You need two files in `~/signal-lab`:
+
+| File | From | Purpose |
+|---|---|---|
+| `eval_contract.md` | Task 1 starter (`eval_contract.md`) | labels, costs, metrics, pass mark |
+| `rules_baseline.py` | Task 2 starter (`rules_baseline.py`) | the rules baseline program |
+
+Step by step:
+
+1. Open a terminal in VS Code (`Terminal → New Terminal`) and create the folder:
+
+   ```bash
+   mkdir -p ~/signal-lab
+   cd ~/signal-lab
+   ```
+
+2. In **Task 1**, copy the starter into a new file `~/signal-lab/eval_contract.md`
+   and fill in every section.
+
+3. In **Task 2**, copy the starter into `~/signal-lab/rules_baseline.py`, add at
+   least 12 tickets and your keyword rules.
+
+4. Run it:
+
+   ```bash
+   python3 rules_baseline.py
+   ```
+
+## What you should see
+
+Something like this (numbers will differ with your ticket set):
+
+```text
+confusion (rows truth, cols predicted): {...}
+accuracy=0.83  P1 recall=1.00
+hard case: P1
+```
+
+## How you know Phase 1 is done
+
+- `eval_contract.md` has labels, mistake costs, metrics, a **numeric pass mark** and
+  an abandon/escalate condition.
+- `rules_baseline.py` runs and prints accuracy and P1 recall.
+- You can name two tickets the rules get wrong and why.

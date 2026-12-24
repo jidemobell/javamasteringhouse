@@ -48,12 +48,35 @@ export const signalTrack: Track = {
       difficulty: 'entry',
       concepts: ['evaluation-contract', 'determinism'],
       overview: phase1Md,
-      runInstructions: `${setup}
-
-No model and no extra packages needed this phase. Put the two files in ~/signal-lab and run:
+      runInstructions: `## Phase 1 setup — no venv, no packages, no model
 
 ~~~bash
-python rules_baseline.py
+# 1. Open VS Code's terminal (Terminal -> New Terminal), then:
+mkdir -p ~/signal-lab && cd ~/signal-lab
+~~~
+
+Create these two files in ~/signal-lab by copying the starter code from the tasks
+on the left:
+
+| File | From task | What it is |
+|---|---|---|
+| eval_contract.md | Task 1 — Write the evaluation contract | labels, costs, metrics, pass mark |
+| rules_baseline.py | Task 2 — Build the rules baseline | hand-written keyword rules (the baseline) |
+
+A **baseline** is the dumbest honest system before any model: here, keyword if-statements
+that score the tickets. Later models must beat it.
+
+~~~bash
+# 3. Run your rules baseline and read accuracy + P1 recall:
+python3 rules_baseline.py
+~~~
+
+Expected shape of output (your numbers may differ):
+
+~~~text
+confusion (rows truth, cols predicted): {...}
+accuracy=0.83  P1 recall=1.00
+hard case: P1
 ~~~`,
       tasks: [
         {
@@ -83,11 +106,17 @@ to one page — a stranger should be able to label new tickets from it.
           title: 'Build the rules baseline',
           concepts: ['determinism', 'evaluation-contract'],
           brief: `
-Write the dumbest honest classifier: ordered keyword rules. No ML, no API. Score it on
-the synthetic tickets and report accuracy and **P1 recall**.
+**What "baseline" means:** the simplest system that is still honest — before any model.
+Here that is hand-written keyword rules in plain Python.
 
-Expected: rules are transparent, catch the obvious cases, and fail on phrasing they did
-not anticipate. Write down two failures you would fix next.
+1. Copy this starter into ~/signal-lab/rules_baseline.py.
+2. Add at least 12 synthetic tickets (some easy, some awkwardly phrased) and ordered
+   keyword rules.
+3. Run python3 rules_baseline.py.
+4. Report accuracy and **P1 recall**, then note two tickets the rules get wrong.
+
+No ML, no API. If the rules are already perfect on your ticket set, your tickets are
+too easy — add one phrased like a real stressed human would write it.
 `,
           samples: [
             {
@@ -109,6 +138,8 @@ not anticipate. Write down two failures you would fix next.
       concepts: ['evaluation-contract'],
       overview: phase2Md,
       runInstructions: `${setup}
+
+Copy the Task starter (classifier.py) into ~/signal-lab/classifier.py, then:
 
 ~~~bash
 python -m pip install scikit-learn
@@ -147,6 +178,8 @@ whether the cost is acceptable under your contract.
       overview: phase3Md,
       runInstructions: `${setup}
 
+Copy the Task starter (retrieve.py) into ~/signal-lab/retrieve.py, then:
+
 ~~~bash
 python -m pip install scikit-learn
 python retrieve.py
@@ -184,17 +217,19 @@ be UNKNOWN.
       overview: phase4Md,
       runInstructions: `${setup}
 
-This phase runs with plain Python. If you want to try a local model later:
-
-~~~bash
-# optional, free and local
-brew install ollama && ollama serve
-ollama pull qwen2.5:3b
-export OLLAMA_HOST=http://127.0.0.1:11434
-~~~
+Copy the Task starter (tools.py) into ~/signal-lab/tools.py. This phase runs with
+plain Python — no model needed.
 
 ~~~bash
 python tools.py
+~~~
+
+If you want to try a local model later (optional, free, offline):
+
+~~~bash
+brew install ollama && ollama serve
+ollama pull qwen2.5:3b
+export OLLAMA_HOST=http://127.0.0.1:11434
 ~~~`,
       tasks: [
         {
@@ -228,6 +263,8 @@ Verify that an unknown tool and an unapproved mutation are refused.
       concepts: ['agent-loop', 'tool-calling', 'trust-boundary'],
       overview: phase5Md,
       runInstructions: `${setup}
+
+Copy the Task starter (agent.py) into ~/signal-lab/agent.py, then:
 
 ~~~bash
 # Deterministic mock path needs no model:

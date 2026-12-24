@@ -11,6 +11,8 @@ TICKETS = [
     ("P1", "suspicious login attempts on the admin account right now"),
     ("P3", "how do I request a new mouse?"),
     ("P2", "slow logins since this morning, still usable"),
+    ("P2", "wifi down in one consulting room only, the others are fine"),
+    ("P2", "front desk cannot save one form, workaround is the other terminal"),
 ]
 
 P1_WORDS = ("down", "cannot save", "cannot access records", "everyone", "suspicious login", "all patients")

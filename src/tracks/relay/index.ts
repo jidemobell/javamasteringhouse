@@ -47,8 +47,8 @@ export const relayTrack: Track = {
       overview: phase1Md,
       runInstructions: `${baseSetup}
 
-No code yet. Write the capability card in markdown and keep your Signal monolith's
-results beside it as the baseline for later phases.`,
+No code yet. Copy the Task starter into ~/relay-lab/capability_card.md and fill it in.
+Keep your Signal monolith results beside it — that is the baseline for later phases.`,
       tasks: [
         {
           id: 'capability-card',
@@ -81,6 +81,8 @@ If the card cannot decide a boundary case, neither can the handoff protocol.
       concepts: ['agent-handoff', 'determinism'],
       overview: phase2Md,
       runInstructions: `${baseSetup}
+
+Copy the Task starter into ~/relay-lab/handoff.py, then:
 
 ~~~bash
 python handoff.py
@@ -118,9 +120,10 @@ A handoff without bounds becomes a loop. Enforce MAX_HANDOFFS.
       overview: phase3Md,
       runInstructions: `${baseSetup}
 
-Inspect an existing MCP server from a client you already have — VS Code / Copilot
-tools configuration, or a small Python MCP client. Record the transport, tools,
-resources, permissions and one call you made. Do not point it at anything sensitive.`,
+Copy the Task starter into ~/relay-lab/mcp_checklist.md. Inspect an existing MCP server
+from a client you already have — VS Code / Copilot tools configuration, or a small
+Python MCP client. Record the transport, tools, resources, permissions and one call
+you made. Do not point it at anything sensitive.`,
       tasks: [
         {
           id: 'inspect-mcp',
@@ -153,6 +156,8 @@ MCP is capability discovery plus transport — not a sandbox.
       concepts: ['mcp-protocol', 'tool-calling'],
       overview: phase4Md,
       runInstructions: `${baseSetup}
+
+Copy the Task starter into ~/relay-lab/night_shift_mcp.py, then:
 
 ~~~bash
 python -m pip install mcp
@@ -195,8 +200,9 @@ try an unknown service to confirm a clean "unknown" response rather than a crash
       overview: phase5Md,
       runInstructions: `${baseSetup}
 
-Use the same 20 Night Shift incidents through the monolith (Signal) and the handoff
-system. Write the ADR with the measured comparison table and a revisit condition.`,
+Copy the Task starter into ~/relay-lab/adr-0001.md. Use the same 20 Night Shift
+incidents through the monolith (Signal) and the handoff system. Write the ADR with
+the measured comparison table and a revisit condition.`,
       tasks: [
         {
           id: 'architecture-decision-record',
