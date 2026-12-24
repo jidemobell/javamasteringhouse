@@ -15,3 +15,19 @@ A useful contract has five parts:
 > If no result would change what you do, it is not an evaluation — it is decoration.
 
 The contract is written first so later phases cannot quietly move the goalposts.
+
+## Reading a confusion matrix
+
+Rows = truth (real label). Columns = predicted label. Diagonal = correct;
+off-diagonal = mistakes.
+
+| truth \ predicted | P1 | P2 | P3 |
+|---|---:|---:|---:|
+| **P1** | 2 | 0 | 2 |
+| **P2** | 0 | 2 | 2 |
+| **P3** | 0 | 0 | 4 |
+
+Here two actual P1 tickets were predicted P3 (missed P1), two P2 were called P3, and
+P3 was perfect. Accuracy = (2 + 2 + 4) / 12 = 0.67; P1 recall = 2 / 4 = 0.50.
+
+Always read the row for the costly class: a high overall accuracy can hide missed P1s.

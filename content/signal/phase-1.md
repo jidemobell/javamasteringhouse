@@ -59,6 +59,48 @@ Step by step:
    python3 rules_baseline.py
    ```
 
+## How to read the confusion matrix
+
+The `confusion (...)` line is a **confusion matrix**. Rows are the **truth** (the
+label you wrote for the ticket); columns are what your rules **predicted**.
+
+- **Diagonal cells** = correct predictions.
+- **Off-diagonal cells** = mistakes. Each one is a particular kind of mistake.
+
+Example with 12 tickets (4 in each class):
+
+| truth \ predicted | P1 | P2 | P3 | total |
+|---|---:|---:|---:|---:|
+| **P1** | 2 | 0 | 2 | 4 |
+| **P2** | 0 | 2 | 2 | 4 |
+| **P3** | 0 | 0 | 4 | 4 |
+
+Read it row by row:
+
+- **P1 row:** 2 actual P1 tickets were predicted P1 (right), and **2 actual P1 tickets
+  were predicted P3** — missed P1s. That is the expensive failure in our contract.
+- **P2 row:** 2 actual P2 tickets were predicted P2 (right), and 2 were predicted P3
+  (under-triaged).
+- **P3 row:** all 4 actual P3 tickets were predicted P3 (right); no P2 ticket was
+  falsely paged as P1.
+
+Two numbers come straight out of it:
+
+- **Accuracy** = diagonal sum / total = (2 + 2 + 4) / 12 = **0.67**.
+- **P1 recall** = P1 predicted P1 / all actual P1 = 2 / 4 = **0.50** — half of the
+  genuine P1s were missed.
+
+The script prints the same matrix as a nested dictionary, truth first then prediction:
+
+```python
+{'P1': {'P1': 2, 'P2': 0, 'P3': 2},
+ 'P2': {'P1': 0, 'P2': 2, 'P3': 2},
+ 'P3': {'P1': 0, 'P2': 0, 'P3': 4}}
+```
+
+So `{'P1': {'P3': 2}}` means: two tickets whose true label was P1 were predicted P3.
+That is the cell to watch.
+
 ## What you should see
 
 **With the starter untouched**, `classify()` always returns `P3`. That stub is

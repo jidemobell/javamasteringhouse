@@ -81,7 +81,9 @@ hard case: P3
 ~~~
 
 That is expected — it is the stub floor. After you add your tickets and keyword rules,
-the same script should print an accuracy, a P1 recall (aim for 1.00) and a hard case of P1.`,
+the same script should print an accuracy, a P1 recall (aim for 1.00) and a hard case of P1.
+The confusion(...) output is rows = truth, columns = predicted — see "How to read the
+confusion matrix" below.`,
       tasks: [
         {
           id: 'write-evaluation-contract',
@@ -120,9 +122,14 @@ Here that is hand-written keyword rules in plain Python.
 4. Report accuracy and **P1 recall**, then note two tickets the rules get wrong.
 
 The untouched starter always returns P3: it prints accuracy around 0.33 and P1
-recall 0.00. That is expected. No ML, no API. If your finished rules are perfect on
-your ticket set, your tickets are too easy — add one phrased like a real stressed
-human would write it.
+recall 0.00. That is expected. No ML, no API.
+
+The printed confusion matrix has **rows = truth, columns = predicted**; the diagonal
+is correct, off-diagonal cells are mistakes. Read the P1 row: any P1s predicted P2 or
+P3 are missed P1s. See "How to read the confusion matrix" in the phase overview.
+
+If your finished rules are perfect on your ticket set, your tickets are too easy —
+add one phrased like a real stressed human would write it.
 `,
           samples: [
             {
